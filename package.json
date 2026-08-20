@@ -1,0 +1,11 @@
+{
+  "name": "whatifcalc",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "wrangler pages dev ."
+  },
+  "devDependencies": {
+    "wrangler": "^4.123.0"
+  }
+}

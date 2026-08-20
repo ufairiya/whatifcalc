@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What If I Invested? — See what your money would be worth today</title>
+<meta name="description" content="Enter a ticker, an amount, and a date — see what it would be worth today.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="What If I Invested?">
+<meta property="og:description" content="Enter a ticker, an amount, and a date — see what it would be worth today.">
+<meta property="og:image" content="/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What If I Invested?">
+<meta name="twitter:description" content="Enter a ticker, an amount, and a date — see what it would be worth today.">
+<meta name="twitter:image" content="/og-image.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<main class="page">
+  <header class="brand">
+    <span class="brand-mark">whatifcalc</span>
+  </header>
+
+  <section id="form-view" class="card">
+    <h1>What If I Invested?</h1>
+    <p class="subtitle">See what your money would be worth today.</p>
+
+    <form id="quote-form" novalidate>
+      <label for="ticker">Ticker symbol</label>
+      <input id="ticker" name="ticker" type="text" placeholder="AAPL, RELIANCE, TCS" autocomplete="off" autocapitalize="characters" required>
+
+      <label for="amount">Investment amount</label>
+      <input id="amount" name="amount" type="number" placeholder="1000" min="0.01" step="0.01" required>
+
+      <label for="date">Start date</label>
+      <input id="date" name="date" type="date" required>
+
+      <button type="submit" id="submit-btn">Calculate</button>
+    </form>
+
+    <p id="form-error" class="error" hidden></p>
+  </section>
+
+  <section id="result-view" class="card" hidden>
+    <button type="button" id="back-btn" class="link-btn">&larr; New calculation</button>
+
+    <div id="result-summary">
+      <p class="result-line" id="result-headline"></p>
+      <p class="result-value" id="result-current-value"></p>
+      <p class="result-return" id="result-return"></p>
+      <p class="result-note" id="result-note" hidden></p>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="growth-chart" height="260"></canvas>
+    </div>
+
+    <button type="button" id="share-btn" class="share-btn">Copy shareable link</button>
+    <p id="share-feedback" class="share-feedback" aria-live="polite" hidden></p>
+  </section>
+
+  <section id="loading-view" class="card" hidden>
+    <p>Crunching the numbers&hellip;</p>
+  </section>
+
+  <section id="error-view" class="card" hidden>
+    <p id="error-message"></p>
+    <button type="button" id="error-retry-btn" class="link-btn">&larr; Try again</button>
+  </section>
+
+  <footer class="site-footer">
+    <a href="/">whatifcalc</a> &mdash; what if you'd invested?
+  </footer>
+</main>
+
+<script src="/vendor/chart.umd.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
