@@ -383,3 +383,12 @@ entry) instead.
 
 Deployed via `wrangler pages deploy . --project-name=whatifcalc`, live at
 https://whatifcalc.pages.dev.
+
+## 2026-09-07 — Google Search Console verification
+
+### /home/subash/whatifcalc/google581a8f003d3e1a60.html (new file, 1 line)
++ Full file created. Contents: `google-site-verification: google581a8f003d3e1a60.html`.
+  HTML-file verification token required by Google Search Console to confirm domain
+  ownership for `whatifcalc.pages.dev`. Committed and pushed to `origin/master` so it
+  is served at the site root once Cloudflare Pages redeploys, allowing Google to fetch
+  it for validation.
